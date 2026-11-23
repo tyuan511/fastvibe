@@ -19,8 +19,15 @@ under `crates/fastvibe-app` and `crates/fastvibe-core`.
 - Use GPUI and GPUI Kit components already available in the workspace.
 - Use semantic theme tokens from the active GPUI Kit theme instead of hardcoded
   palette colors.
-- Keep the macOS title bar owned by `TitleBar::window_options()` and
-  `TitleBar::new()` so traffic lights and window dragging remain native.
+- Keep window options owned by `TitleBar::window_options()` so the macOS traffic
+  lights stay native. macOS draws no title bar row of its own: the sidebar's
+  traffic-light row and brand row are the window chrome, and `TitleBar::new()`
+  instances keep owning drag regions (sidebar row, and the reopen strip shown
+  while the sidebar is collapsed).
+- Keep icons in the HugeIcons stroke-rounded style bundled under
+  `crates/fastvibe-app/assets/icons/hugeicons` and served through the app's
+  `AppAssets` source (which falls back to the GPUI Kit default bundle); reuse
+  the legacy brand tile under `assets/brand` for the FastVibe logo.
 - Keep sidebar project rows and session rows keyboard/mouse accessible and use
   stable element IDs for repeated items.
 - Do not add browser, Electron, Flutter, or NSH code back to this workspace.

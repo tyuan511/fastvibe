@@ -1,6 +1,10 @@
 [workspace]
 resolver = "3"
 members = ["crates/fastvibe-core", "crates/fastvibe-app"]
+exclude = ["vendor/gpui-base"]
+
+[patch.crates-io]
+gpui-base = { path = "vendor/gpui-base" }
 
 [workspace.package]
 edition = "2024"

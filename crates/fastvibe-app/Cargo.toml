@@ -8,12 +8,52 @@ publish = false
 [features]
 default = []
 gpui-fast = ["gpui-kit/gpui-fast"]
+mpv-playback = []
 
 [dependencies]
+image = { version = "0.25", default-features = false }
+libloading = "0.8"
+tempfile = "3"
+icu_normalizer = { version = "2.4", default-features = false, features = ["compiled_data"] }
+icu_properties = { version = "2.4", default-features = false, features = ["compiled_data"] }
 anyhow.workspace = true
+async-channel.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+pulldown-cmark.workspace = true
+similar = "2.7"
+shlex = "2"
+base64 = "0.22"
+url = "2"
+percent-encoding = "2"
+regex = "1"
 fastvibe-core = { path = "../fastvibe-core" }
 env_logger = "0.11"
-gpui-kit = { version = "=0.9.1", default-features = true }
+gpui-kit = { version = "=0.9.1", default-features = true, features = ["syntect"] }
 gpui-kit-assets = "=0.9.1"
+merman = { version = "0.10.0", default-features = false, features = ["all-diagrams", "complete-svg", "system-timing"] }
+resvg = { version = "0.46", default-features = false, features = ["text", "system-fonts", "raster-images"] }
+imagesize = "0.14"
+roxmltree = "0.21"
+quick-xml = "0.42"
+markdown = "1"
+ratex-parser = "0.1.16"
+ratex-layout = "0.1.16"
+ratex-types = "0.1.16"
+ratex-svg = { version = "0.1.16", features = ["embed-fonts"] }
+portable-pty = "0.9"
+vt100 = "0.18"
+vte = "0.15"
 uuid.workspace = true
+psl = "2"
 
+[target.'cfg(unix)'.dependencies]
+nix = { version = "0.28", features = ["signal"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2-core-foundation = { version = "0.3.2", default-features = false }
+objc2-core-video = { version = "0.3.2", default-features = false, features = ["CVPixelBuffer"] }
+
+[build-dependencies]
+cc = "1"

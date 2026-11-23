@@ -13,6 +13,19 @@ pub struct Project {
     pub path: PathBuf,
     #[serde(default)]
     pub archived: bool,
+    /// The sidebar group for sessions that each own a private folder.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub scratch: bool,
+    #[serde(
+        default,
+        skip_serializing_if = "crate::worktree::draft::Choice::is_default"
+    )]
+    pub checkout: crate::worktree::draft::Choice,
+    #[serde(
+        default,
+        skip_serializing_if = "crate::worktree::settings::Settings::is_default"
+    )]
+    pub worktree_settings: crate::worktree::settings::Settings,
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
@@ -35,6 +48,9 @@ impl ProjectStore {
             name,
             path,
             archived: false,
+            scratch: false,
+            checkout: Default::default(),
+            worktree_settings: Default::default(),
         });
         self.active = Some(id);
         self.projects.last().unwrap()

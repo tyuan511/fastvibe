@@ -1,10 +1,13 @@
 //! Platform-independent orchestration primitives for FastVibe.
 
+pub mod attachment;
 pub mod harness;
 pub mod markdown;
 pub mod messages;
 pub mod project;
 pub mod session;
+pub mod skills;
+pub mod worktree;
 
 pub use harness::{
     AgentCommand, AgentEvent, AgentRequest, ConfigChoice, ConfigOption, ConfigOptionKind,
